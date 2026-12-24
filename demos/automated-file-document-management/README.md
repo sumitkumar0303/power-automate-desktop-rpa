@@ -1,5 +1,5 @@
 # Automated File & Document Management
-
+![Automated File & Document Management Architecture](../../assets/automated-file-document-management-architecture.png)
 ## Overview
 
 This portfolio demonstration documents a proposed Microsoft Power Automate Desktop workflow for automatically classifying, renaming and organizing documents using predefined business rules. The design includes filename validation, controlled file moves, duplicate detection, collision handling and traceable exception management.
