@@ -1,6 +1,8 @@
 
 # Invoice Data Extraction & Processing
 
+![Invoice Data Extraction & Processing Architecture](../../assets/invoice-data-extraction-processing-architecture.png)
+
 ## Overview
 
 This portfolio demonstration presents a proposed Robotic Process Automation (RPA) solution using Microsoft Power Automate Desktop to extract, validate, and process invoice information from PDF documents.
