@@ -1,0 +1,94 @@
+{
+  "title": "Web Data Extraction & Reporting",
+  "author": "Sumit Kumar",
+  "version": "1.0",
+  "artifact_type": "Manually authored conceptual desktop flow specification",
+  "implementation_status": "Proposed; not a Microsoft-exported executable flow. PAD runtime and planned tests have not been executed.",
+  "scenario": "Extract a paginated fictional product catalog using a permitted browser session and create an Excel report.",
+  "configuration": {
+    "start_url": "<configured local URL ending with catalog-page-1.html>",
+    "allowed_origin": "http://127.0.0.1:8000 or another explicitly authorized origin",
+    "table_selector": "#product-catalog",
+    "next_selector": "#next-page",
+    "end_marker": "#end-of-catalog",
+    "max_pages": 10,
+    "max_retries": 2,
+    "retry_delay_seconds": 5,
+    "currency": "USD",
+    "output_workbook": "product-report.xlsx",
+    "worksheet": "Products",
+    "run_mode": "Single runner; publish a new run-specific workbook; do not append to previous reports"
+  },
+  "fields": [
+    "product_id",
+    "product_name",
+    "category",
+    "price_usd",
+    "availability",
+    "source_page"
+  ],
+  "validation": {
+    "required": [
+      "product_id",
+      "product_name",
+      "category",
+      "price_usd",
+      "availability"
+    ],
+    "product_id": "Trim and uppercase; use as unique key within current run",
+    "price_usd": "Nonnegative decimal with up to two decimal places; zero allowed; reject N/A or malformed values",
+    "availability": [
+      "In Stock",
+      "Out of Stock"
+    ],
+    "text_safety": "Write strings as literal text in Excel; prevent formula interpretation",
+    "duplicate_policy": "Keep first valid record; log and exclude subsequent matching IDs, flag conflicting values for review"
+  },
+  "workflow": [
+    {
+      "id": "INITIALIZE",
+      "design": "Validate authorized origin and output directory; start a new run with empty staging records, visited pages and a writable run log."
+    },
+    {
+      "id": "OPEN_PAGE",
+      "design": "Open configured page in browser. Wait for table, required headers and either a next link or end marker. Retry recoverable loading failures only."
+    },
+    {
+      "id": "EXTRACT",
+      "design": "Extract table rows with browser data extraction actions or captured web elements. Map headings explicitly; associate current page number."
+    },
+    {
+      "id": "VALIDATE",
+      "design": "Normalize each row, validate required fields, numeric price and availability. Log invalid rows and duplicates; retain accepted rows in staging."
+    },
+    {
+      "id": "PAGINATE",
+      "design": "Follow permitted same-origin next link if available; detect repeated URLs or page content, enforce max_pages and wait for changed page. Explicit end marker indicates completion; ambiguous termination is incomplete."
+    },
+    {
+      "id": "REPORT",
+      "design": "After complete traversal, create a run-specific temporary workbook; populate Products and Summary, save, reopen/verify expected row counts and publish without overwriting prior files. If traversal fails, do not publish a complete report."
+    },
+    {
+      "id": "FINALIZE",
+      "design": "Write run summary and exception log; close only owned browser and Excel sessions."
+    }
+  ],
+  "error_policy": {
+    "transient": "At most two retries after initial attempt, with a five-second delay; no repeated writes on ambiguous save.",
+    "row_errors": "Log and exclude invalid or duplicate row; continue traversal.",
+    "fatal": "Stop on unauthorized navigation, schema change, loop limit or logging failure; retain prior report and mark current run incomplete.",
+    "security": "Use only approved sources, obey site terms, permissions and rate limits; no access control bypass, private data or credentials in files.",
+    "publication": "If save or rename outcome is uncertain, reconcile actual file before retry; preserve earlier reports."
+  },
+  "sample_expectation": {
+    "pages_processed": 2,
+    "rows_extracted": 7,
+    "valid_unique_products": 5,
+    "invalid_rows": 1,
+    "duplicate_rows": 1,
+    "in_stock": 4,
+    "out_of_stock": 1,
+    "note": "Illustrative targets, not measured or executed results."
+  }
+}

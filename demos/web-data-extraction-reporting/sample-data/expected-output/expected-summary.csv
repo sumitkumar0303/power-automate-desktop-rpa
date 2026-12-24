@@ -1,0 +1,8 @@
+metric,expected_value
+pages_processed,2
+rows_extracted,7
+valid_unique_products,5
+invalid_rows,1
+duplicate_rows,1
+in_stock,4
+out_of_stock,1

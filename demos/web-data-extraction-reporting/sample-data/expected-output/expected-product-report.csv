@@ -1,0 +1,6 @@
+product_id,product_name,category,price_usd,availability,source_page
+PRD-101,Wireless Mouse,Accessories,24.50,In Stock,1
+PRD-102,USB-C Cable,Accessories,19.00,Out of Stock,1
+PRD-103,Notebook,Office Supplies,5.00,In Stock,1
+PRD-105,Laptop Stand,Accessories,12.00,In Stock,2
+PRD-106,Sample Pack,Office Supplies,0.00,In Stock,2

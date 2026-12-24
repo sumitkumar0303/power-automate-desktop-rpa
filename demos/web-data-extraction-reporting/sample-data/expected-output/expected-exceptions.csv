@@ -1,0 +1,3 @@
+source_page,product_id,reason_code,expected_disposition
+1,PRD-104,INVALID_PRICE,Excluded from report
+2,PRD-102,DUPLICATE_PRODUCT_ID,Excluded from report
