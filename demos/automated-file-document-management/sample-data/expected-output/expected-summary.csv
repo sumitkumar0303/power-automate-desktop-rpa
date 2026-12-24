@@ -1,0 +1,8 @@
+metric,expected_value
+input_files,7
+organized,3
+review,4
+duplicate_content,1
+name_collision,1
+unrecognized_filename,1
+invalid_date,1

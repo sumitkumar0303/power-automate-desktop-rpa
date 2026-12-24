@@ -1,0 +1,8 @@
+source_file,expected_status,reason_code,expected_relative_destination
+contract_CTR-2001_2026-12-02.txt,ORGANIZED,NONE,organized/contracts/2026/12/CTR-2001_2026-12-02.txt
+invoice_INV-1001_2026-12-01.pdf,ORGANIZED,NONE,organized/invoices/2026/12/INV-1001_2026-12-01.pdf
+invoice_INV-1001_2026-12-01_copy1.pdf,REVIEW,DUPLICATE_CONTENT,review/duplicate_content/invoice_INV-1001_2026-12-01_copy1.pdf
+invoice_INV-1001_2026-12-01_copy2.pdf,REVIEW,NAME_COLLISION,review/name_collision/invoice_INV-1001_2026-12-01_copy2.pdf
+notes.txt,REVIEW,UNRECOGNIZED_FILENAME,review/unrecognized_filename/notes.txt
+report_RPT-3001_2026-12-03.csv,ORGANIZED,NONE,organized/reports/2026/12/RPT-3001_2026-12-03.csv
+report_RPT-3002_2026-02-30.csv,REVIEW,INVALID_DATE,review/invalid_date/report_RPT-3002_2026-02-30.csv

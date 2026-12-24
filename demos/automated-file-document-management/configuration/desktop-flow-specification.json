@@ -1,0 +1,94 @@
+{
+  "title": "Automated File & Document Management",
+  "author": "Sumit Kumar",
+  "version": "1.0",
+  "artifact_type": "Manually authored conceptual desktop flow specification",
+  "implementation_status": "Proposed; not an exported executable flow. No PAD runtime test execution or deployment claimed.",
+  "scope": "Single dedicated local working directory, trusted sample files, filename-based classification; no document content parsing.",
+  "settings": {
+    "working_root": "<configure disposable local directory>",
+    "input": "input",
+    "organized": "organized",
+    "review": "review",
+    "logs": "logs",
+    "processing_order": "Case-insensitive filename ascending, nonrecursive",
+    "single_runner_required": true,
+    "max_retries": 2,
+    "retry_delay_seconds": 5,
+    "same_volume_required": true,
+    "integrity_algorithm": "SHA-256",
+    "overwrite_allowed": false
+  },
+  "classification": {
+    "filename_pattern": "^(invoice|contract|report)_([A-Z]{3}-[0-9]{4})_(\\d{4}-\\d{2}-\\d{2})(?:_copy[0-9]+)?\\.(pdf|txt|csv)$",
+    "case_insensitive": true,
+    "rules": {
+      "invoice": {
+        "category_folder": "invoices",
+        "document_id_prefix": "INV",
+        "allowed_extension": "pdf"
+      },
+      "contract": {
+        "category_folder": "contracts",
+        "document_id_prefix": "CTR",
+        "allowed_extension": "txt"
+      },
+      "report": {
+        "category_folder": "reports",
+        "document_id_prefix": "RPT",
+        "allowed_extension": "csv"
+      }
+    },
+    "date_validation": "Strict real calendar date yyyy-MM-dd",
+    "canonical_name": "{document_id}_{yyyy-MM-dd}.{extension}",
+    "destination": "organized/{category}/{year}/{month}/{canonical_name}",
+    "review_destination": "review/{reason_code_lowercase}/{original_filename}",
+    "duplicate_policy": "Only when canonical destination exists, compare source and destination SHA-256. Equal means duplicate content; otherwise name collision. Never overwrite; both source cases go to review. This is not a global hash deduplication system."
+  },
+  "workflow": [
+    {
+      "id": "INIT",
+      "design": "Verify dedicated, distinct paths on one local volume. Restrict traversal to input root; reject symlinks/reparse points or paths escaping root. Check permissions, exclusive runner and journal."
+    },
+    {
+      "id": "ENUMERATE",
+      "design": "List regular files in input only and sort by case-insensitive filename; take stable snapshot."
+    },
+    {
+      "id": "CLASSIFY",
+      "design": "Validate filename pattern, category prefix, extension and real date. Unknown or invalid file goes to reason-specific review."
+    },
+    {
+      "id": "PLAN",
+      "design": "Build canonical destination from validated values; confirm destination is within authorized organized root. If destination exists, compare SHA-256 and classify duplicate or collision."
+    },
+    {
+      "id": "MOVE",
+      "design": "Persist move intent with file hash, source and target. Recheck target availability and source identity. Move without overwrite to target or review. If review target exists, allocate unique non-overwriting name and log actual destination."
+    },
+    {
+      "id": "VERIFY",
+      "design": "Confirm destination hash and expected source state; complete journal only after verification. If uncertain, reconcile both paths and halt case for manual review."
+    },
+    {
+      "id": "SUMMARY",
+      "design": "Report mutually exclusive organized, review and unresolved counts; preserve log and close owned resources."
+    }
+  ],
+  "error_policy": {
+    "transient": "At most two retries after initial attempt; verify source and destination before repeating a move.",
+    "validation": "No automatic retry; route to review with reason.",
+    "hash_failure": "Preserve source and record technical failure; never assume files match.",
+    "collision": "No overwrites or destructive duplicate deletion.",
+    "log_failure": "Stop before further file mutation.",
+    "recovery": "On restart compare journal intent with source/destination existence and checksums; if ambiguous, stop item for manual review.",
+    "security": "No external links, shared drives, recursive traversal, credentials or sensitive data in initial scope."
+  },
+  "expected_sample": {
+    "input_files": 7,
+    "organized": 3,
+    "review": 4,
+    "unresolved": 0,
+    "note": "Expected fixture outcomes only; no executed PAD results."
+  }
+}

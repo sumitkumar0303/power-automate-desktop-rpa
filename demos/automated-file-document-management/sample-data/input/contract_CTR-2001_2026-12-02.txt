@@ -1,0 +1,5 @@
+SYNTHETIC CONTRACT DOCUMENT - NO LEGAL EFFECT
+Document ID: CTR-2001
+Document date: 2026-12-02
+Parties: Fictional Organization A and Fictional Organization B
+Purpose: Example file classification fixture.
