@@ -1,0 +1,3 @@
+invoice_number,invoice_date,vendor_name,purchase_order_number,currency,subtotal,tax_amount,total_amount,due_date,source_file,processing_timestamp,processing_status
+INV-1001,2026-12-01,Fictional Northwind Office Supplies,PO-501,USD,500.00,50.00,550.00,2026-12-31,01-invoice-1001.pdf,2026-12-15T09:00:00Z,PROCESSED
+INV-2001,2026-12-02,Fictional Cedar Business Services,,USD,1200.00,0.00,1200.00,2027-01-02,02-invoice-2001.pdf,2026-12-15T09:00:00Z,PROCESSED

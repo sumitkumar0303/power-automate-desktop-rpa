@@ -1,0 +1,158 @@
+{
+  "title": "Invoice Data Extraction & Processing",
+  "author": "Sumit Kumar",
+  "version": "1.0",
+  "artifact_type": "Manually authored conceptual desktop flow specification",
+  "implementation_status": "Proposed; not a Microsoft-exported or executable desktop flow. No PAD execution or testing claimed.",
+  "scope": {
+    "input": "Text-based PDFs in a local input folder, one invoice per file, known labeled template",
+    "out_of_scope": [
+      "OCR and scanned PDFs",
+      "multiple tax structures",
+      "discounts, credit notes and concurrent execution"
+    ]
+  },
+  "settings": {
+    "working_root": "<configure local working directory>",
+    "folders": {
+      "input": "input",
+      "archive": "archive",
+      "exceptions": "exceptions",
+      "logs": "logs"
+    },
+    "workbook": "invoice-register.xlsx",
+    "worksheet": "Invoices",
+    "currency_allowlist": [
+      "USD"
+    ],
+    "date_format": "yyyy-MM-dd",
+    "decimal_separator": ".",
+    "rounding_tolerance": "0.01",
+    "max_retries": 2,
+    "retry_delay_seconds": 5,
+    "single_runner_required": true,
+    "file_order": "filename ascending",
+    "timestamp_format": "ISO 8601 UTC"
+  },
+  "register_schema": [
+    "invoice_number",
+    "invoice_date",
+    "vendor_name",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_amount",
+    "total_amount",
+    "due_date",
+    "source_file",
+    "processing_timestamp",
+    "processing_status"
+  ],
+  "extraction": {
+    "method": "Extract PDF text; parse label-aligned lines using template-specific rules; reject ambiguous matches",
+    "label_mapping": {
+      "invoice_number": "Invoice Number",
+      "invoice_date": "Invoice Date",
+      "vendor_name": "Vendor Name",
+      "purchase_order_number": "Purchase Order Number",
+      "currency": "Currency",
+      "subtotal": "Subtotal",
+      "tax_amount": "Tax Amount",
+      "total_amount": "Total Amount",
+      "due_date": "Due Date"
+    },
+    "optional_fields": [
+      "purchase_order_number",
+      "due_date"
+    ],
+    "required_fields": [
+      "invoice_number",
+      "invoice_date",
+      "vendor_name",
+      "currency",
+      "subtotal",
+      "tax_amount",
+      "total_amount"
+    ],
+    "normalization": [
+      "Trim text and collapse internal vendor whitespace",
+      "Preserve invoice identifier as text; normalize duplicate comparisons with uppercase vendor and invoice number",
+      "Parse strict ISO dates and decimal amounts; reject malformed or ambiguous values",
+      "Uppercase currency; preserve original source filename"
+    ],
+    "duplicate_key": [
+      "normalized_vendor_name",
+      "normalized_invoice_number"
+    ]
+  },
+  "validation": [
+    "Required fields must be nonblank",
+    "Invoice date and any nonblank due date must parse as valid ISO calendar dates",
+    "Currency must be supported",
+    "Subtotal, tax and total must be nonnegative decimal values with up to two fractional digits",
+    "Absolute difference between subtotal plus tax and total must not exceed rounding tolerance",
+    "Composite duplicate key must not already exist in register"
+  ],
+  "subflows": [
+    {
+      "id": "INIT",
+      "action_family": "File and folder / Excel",
+      "design": "Verify distinct writable directories, workbook schema, exclusive access and durable log; stop on setup failure. Create workbook with register headers only if explicitly configured and absent. Enumerate PDFs sorted by filename."
+    },
+    {
+      "id": "EXTRACT",
+      "action_family": "PDF and text processing",
+      "design": "Read one file; reject empty or ambiguous text; extract labeled fields and normalize. Preserve source on read errors."
+    },
+    {
+      "id": "VALIDATE",
+      "action_family": "Conditional logic",
+      "design": "Validate fields, dates, currency and totals. Log reason and route rejected files to exceptions."
+    },
+    {
+      "id": "DEDUP",
+      "action_family": "Excel / conditional logic",
+      "design": "Look up composite key before writing; potential duplicate goes to exceptions. If prior log shows pending archive for the same source, reconcile saved row and finish archival instead of adding a record."
+    },
+    {
+      "id": "WRITE",
+      "action_family": "Excel automation",
+      "design": "Record durable write intent before appending. Append one row with UTC timestamp and PROCESSED status; save workbook and confirm row. Record pending archive using the intent/completion journal. On ambiguous save outcome, reopen and reconcile key and source before retrying; stop for manual review if uncertain."
+    },
+    {
+      "id": "ARCHIVE",
+      "action_family": "File and folder",
+      "design": "Move source only after confirmed register save; avoid overwriting existing destination. Record terminal log. If move fails, leave source and pending archive record for recovery."
+    },
+    {
+      "id": "SUMMARY",
+      "action_family": "Logging",
+      "design": "Close workbook safely; report discovered and mutually exclusive terminal outcomes, including unresolved errors."
+    }
+  ],
+  "error_policy": {
+    "recoverable": "Retry transient file or workbook access errors at most twice after the initial attempt; verify state before repeating any write or move.",
+    "nonrecoverable": "Missing or invalid fields, unsupported currency, duplicate keys and ambiguous extraction receive no automatic retries.",
+    "failure_to_move": "Keep original file, log pending operation and flag for manual review.",
+    "logging_failure": "Stop safely; do not continue mutating files without a reliable log.",
+    "sensitive_data": "Log source filename, run ID, stage, reason and status; avoid full invoice text or credentials.",
+    "collision_policy": "Never overwrite; use a unique destination or manual review.",
+    "outcomes": [
+      "PROCESSED",
+      "DUPLICATE",
+      "VALIDATION_FAILED",
+      "EXTRACTION_FAILED",
+      "TECHNICAL_ERROR",
+      "ARCHIVE_PENDING"
+    ]
+  },
+  "sample_expectation": {
+    "input_files": 5,
+    "register_rows": 2,
+    "archived": 2,
+    "exception_files": 3,
+    "duplicate": 1,
+    "validation_failed": 2,
+    "notes": "Expected CSV snapshots only, not generated by PAD. Illustrative timestamp must be replaced by actual UTC time in a future run."
+  }
+}

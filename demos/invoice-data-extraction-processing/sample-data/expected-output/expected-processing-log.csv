@@ -1,0 +1,6 @@
+source_file,outcome,reason_code,expected_destination,register_rows_added
+01-invoice-1001.pdf,PROCESSED,NONE,archive,1
+02-invoice-2001.pdf,PROCESSED,NONE,archive,1
+03-duplicate-1001.pdf,DUPLICATE,DUPLICATE_KEY,exceptions,0
+04-invalid-total.pdf,VALIDATION_FAILED,TOTAL_MISMATCH,exceptions,0
+05-missing-invoice-number.pdf,VALIDATION_FAILED,MISSING_INVOICE_NUMBER,exceptions,0
