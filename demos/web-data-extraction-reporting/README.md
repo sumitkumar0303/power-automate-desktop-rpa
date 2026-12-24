@@ -1,5 +1,5 @@
 # Web Data Extraction & Reporting
-
+![Web Data Extraction & Reporting Architecture](../../assets/web-data-extraction-reporting-architecture.png)
 ## Overview
 
 This portfolio demonstration documents a proposed Microsoft Power Automate Desktop workflow for collecting structured records from a permitted web source, validating the extracted information, and producing an Excel report. A fictional two-page product catalog is included as a reproducible local input fixture rather than relying on a live third-party website.
