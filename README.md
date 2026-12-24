@@ -7,97 +7,65 @@
 
 This repository presents a technical portfolio focused on Microsoft Power Automate Desktop and Robotic Process Automation (RPA).
 
-It explores how repetitive, rule-based business processes can be automated using desktop flows, browser automation, data extraction, Excel integration, and file management.
+It explores practical approaches to automating repetitive business processes through desktop flows, browser automation, PDF data extraction, Excel reporting, and document management.
 
-The portfolio focuses on practical business scenarios, structured workflow design, data validation, exception handling, and maintainable automation architecture.
+The portfolio includes three documented automation demonstrations, supported by solution architecture, workflow specifications, sample data, expected outputs, and planned test cases.
 
-## Portfolio Objectives
+## Portfolio Demonstrations
 
-- Demonstrate technical understanding of Microsoft Power Automate Desktop.
-- Explore practical desktop and browser automation scenarios.
-- Design structured automation workflows for repetitive business processes.
-- Document data extraction, transformation, and validation approaches.
-- Incorporate error handling, retry logic, and manual review mechanisms.
-- Present automation solutions through clear technical documentation.
+| Project | Key Capabilities | Documentation |
+| --- | --- | --- |
+| Invoice Data Extraction & Processing | PDF text extraction, data validation, duplicate detection, Excel automation | [View Project](demos/invoice-data-extraction-processing/) |
+| Web Data Extraction & Reporting | Browser automation, pagination, data extraction, Excel reporting | [View Project](demos/web-data-extraction-reporting/) |
+| Automated File & Document Management | File classification, renaming, folder organization, duplicate handling | [View Project](demos/automated-file-document-management/) |
+
+### 1. Invoice Data Extraction & Processing
+
+A proposed desktop automation workflow that extracts invoice information from text-based PDF documents, validates financial values, identifies duplicate records, and organizes invoice information in an Excel register.
+
+[Explore Invoice Processing Demo](demos/invoice-data-extraction-processing/)
+
+### 2. Web Data Extraction & Reporting
+
+A proposed browser automation workflow that collects structured information from a fictional paginated web catalog, validates extracted records, removes duplicate entries from the report, and prepares Excel-based business reporting.
+
+[Explore Web Data Extraction Demo](demos/web-data-extraction-reporting/)
+
+### 3. Automated File & Document Management
+
+A proposed desktop automation workflow that classifies, renames, and organizes documents using predefined filename rules, date validation, file integrity checks, and controlled exception handling.
+
+[Explore Document Management Demo](demos/automated-file-document-management/)
 
 ## Technologies & Capabilities
 
 | Technology / Capability | Purpose |
 | --- | --- |
-| Microsoft Power Automate Desktop | Desktop flow design and workflow automation |
-| Robotic Process Automation (RPA) | Automation of repetitive, rule-based tasks |
-| UI Automation | Interaction with desktop application interfaces |
-| Browser Automation | Web application interaction and data extraction |
-| PDF Processing | Extraction of information from invoice documents |
-| Microsoft Excel | Structured data storage and reporting |
-| File & Folder Automation | Document classification, renaming, and organization |
-| Exception Handling | Error logging, retry logic, and manual review |
-
-## Portfolio Demonstrations
-
-The repository is organized around three proposed automation demonstrations.
-
-### 1. Invoice Data Extraction & Processing
-
-A proposed desktop automation workflow designed to extract information from PDF invoices, validate invoice fields, and record structured data in Microsoft Excel.
-
-**Key capabilities:**
-
-- PDF invoice processing
-- Invoice field extraction
-- Data validation
-- Duplicate detection
-- Excel data entry
-- Exception logging and manual review
-
-**Business use case:** Reducing repetitive manual invoice data entry and improving consistency in financial document processing.
-
-### 2. Web Data Extraction & Reporting
-
-A proposed browser automation workflow designed to collect structured information from authorized web sources, process extracted records, and generate Excel-based reports.
-
-**Key capabilities:**
-
-- Browser automation
-- Web data extraction
-- Structured data processing
-- Data cleaning and validation
-- Excel report generation
-- Error handling and retry logic
-
-**Business use case:** Simplifying repetitive web-based data collection and reporting activities.
-
-### 3. Automated File & Document Management
-
-A proposed desktop automation workflow designed to classify, rename, and organize files based on predefined business rules.
-
-**Key capabilities:**
-
-- File and folder automation
-- Rule-based document classification
-- Automated file renaming
-- Directory organization
-- Duplicate file handling
-- Exception logging
-
-**Business use case:** Improving document organization and reducing repetitive manual file management tasks.
+| Microsoft Power Automate Desktop | Desktop flow orchestration |
+| Robotic Process Automation (RPA) | Rule-based business process automation |
+| UI Automation | Desktop application interaction |
+| Browser Automation | Web navigation and structured data extraction |
+| PDF Processing | Invoice text and field extraction |
+| Microsoft Excel | Structured records and reporting |
+| File & Folder Automation | Document classification and organization |
+| JSON | Technical workflow specifications |
+| SHA-256 | File integrity verification |
+| Error Handling | Controlled retries, logging, and manual review |
 
 ## Solution Architecture
 
-The proposed architecture follows a structured automation lifecycle:
+The proposed solutions follow a common automation lifecycle:
 
 1. Receive input from PDF documents, web applications, or local files.
-2. Process inputs using Microsoft Power Automate Desktop.
-3. Execute predefined automation workflows.
-4. Validate extracted or processed information.
+2. Process inputs through Microsoft Power Automate Desktop.
+3. Execute predefined extraction or classification rules.
+4. Validate processed information and identify exceptions.
 5. Generate structured business outputs.
-6. Handle exceptions through logging, controlled retries, or manual review.
+6. Record processing outcomes and route exceptions for manual review.
 
 The architecture illustration represents a conceptual solution design rather than a deployed production environment.
 
 ## Repository Structure
-
-The following structure represents the planned organization of the completed portfolio.
 
 ```text
 power-automate-desktop-rpa/
@@ -110,69 +78,81 @@ power-automate-desktop-rpa/
 └── README.md
 ```
 
-Each demonstration is intended to include:
+Each demonstration includes:
 
-- Business scenario and workflow objectives
-- Solution architecture illustration
-- Sample input and expected output data
-- Desktop flow specification
-- Data validation and exception handling
+- Business scenario and project objectives
+- Detailed project README
+- Desktop flow specification in JSON
+- Workflow design documentation
+- Illustrative input data
+- Expected business outputs
+- Exception handling and recovery considerations
 - Planned test cases
-- Implementation considerations and limitations
+- Implementation limitations
+
+## Sample Data & Testing
+
+| Demonstration | Sample Inputs | Planned Test Cases |
+| --- | --- | ---: |
+| Invoice Processing | 5 fictional PDF invoices | 15 |
+| Web Data Extraction | 2 local HTML catalog pages | 15 |
+| Document Management | 7 fictional PDF, TXT, and CSV files | 15 |
+| **Total** | **14 sample input files** | **45** |
+
+The sample data supports scenarios involving successful processing, invalid inputs, duplicate records, filename collisions, and technical failures.
+
+All test cases describe planned acceptance criteria. They do not represent completed Power Automate Desktop test execution.
 
 ## Automation Design Principles
 
-The proposed workflows emphasize:
-
-- Modular and maintainable automation design
-- Rule-based processing
-- Input and output validation
-- Controlled retry mechanisms
-- Clear exception handling
-- Human review when automated processing is insufficient
+- Modular and maintainable workflow design
+- Structured data extraction and validation
+- Controlled and recoverable retries
+- Duplicate record prevention
+- File integrity and overwrite prevention
+- Traceable exception handling
+- Human review for unresolved cases
 - Responsible handling of business data
-- Consistent technical documentation
 
 ## Business Applications
 
-The automation concepts documented in this repository are relevant to scenarios involving:
+The documented automation concepts are relevant to:
 
 - Finance and invoice processing
 - Administrative operations
-- Data collection and reporting
-- Back-office process automation
+- Web-based data collection
+- Business reporting
 - Document and records management
-- Repetitive desktop and browser-based activities
+- Repetitive back-office processes
 
 ## Implementation Considerations
 
-Actual implementation would require an appropriate Microsoft Power Automate environment, access to relevant applications and data sources, suitable permissions, and environment-specific configuration.
+Actual implementation would require a compatible Windows environment, Microsoft Power Automate Desktop, relevant application access, appropriate permissions, and environment-specific configuration.
 
-Desktop and browser automation may also require adjustments to UI elements, selectors, application versions, and execution settings.
+Desktop and browser automation may require adjustments to selectors, UI elements, application versions, and execution settings.
 
-Web automation should respect applicable access permissions, website terms, and data privacy requirements.
+Web automation must respect applicable access permissions, website terms, and data privacy requirements.
+
+Additional licensing or services may be required depending on deployment architecture and execution mode.
 
 ## Project Status & Disclaimer
 
-This repository is a technical portfolio developed for learning, solution design, and automation demonstration purposes.
+This repository is an independent technical portfolio developed for learning, solution design, and automation demonstration purposes.
 
-The architecture illustrations, sample data, workflow specifications, and planned test cases are intended to demonstrate automation concepts and technical understanding.
+- Portfolio documentation and illustrative sample data are available.
+- Workflows represent proposed solution designs, not verified production deployments.
+- JSON specifications are manually authored technical documentation, not executable Microsoft-exported desktop flows.
+- Sample data is fictional, and expected outputs do not represent actual automation execution.
+- Planned test cases have not been executed in Power Automate Desktop.
+- No live client implementation, measured performance improvement, or verified cost savings are claimed.
 
-Unless explicitly documented otherwise:
-
-- Workflows are proposed solution designs, not verified production deployments.
-- Workflow specifications are manually authored documentation, not executable Microsoft-exported desktop flows.
-- Sample data is illustrative and does not represent actual client records.
-- Planned test cases do not represent completed test execution.
-- No production performance, cost savings, or client implementation results are claimed.
-
-This is an independent portfolio and is not affiliated with or endorsed by Microsoft.
+This portfolio is not affiliated with or endorsed by Microsoft.
 
 ## Author
 
 **Sumit Kumar**
 
-Focused on Microsoft Power Automate, Copilot Studio, AI agents, workflow automation, and robotic process automation.
+Microsoft Power Automate | Copilot Studio | AI Agents | Workflow Automation | RPA
 
 GitHub: [sumitkumar0303](https://github.com/sumitkumar0303)
 
